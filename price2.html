@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shreenathji Traders Price Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#eef2f0;color:#1d2b24;max-width:440px;margin:auto;padding:12px}
+h1{font-size:19px;background:linear-gradient(135deg,#0f6b4a,#1c9b6c);color:#fff;margin:0 0 12px;padding:20px 16px;border-radius:14px}
+.card{background:#fff;border-radius:14px;padding:6px 14px;box-shadow:0 2px 10px #0001;margin-bottom:12px}
+label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
+input{width:105px;padding:9px;font-size:16px;text-align:right;border:1px solid #cdd8d2;border-radius:8px;background:#fafcfb}
+input:focus{outline:2px solid #1c9b6c;border-color:transparent}
+#p{background:#fff6d6;border-color:#e5c558;font-weight:bold}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 2px;border-bottom:1px solid #edf1ef}td+td{text-align:right;white-space:nowrap}
+tr:last-child td{border:0}
+.q td{background:#dff3e8;color:#0f6b4a;font-weight:bold;font-size:21px;padding:14px 8px}
+small{color:#66756d}
+</style></head><body>
+<h1>Shreenathji Traders: price per kg</h1>
+<div class="card">
+<label>Purchase price ₹/kg <input id="p" type="number" step="any" value="60"></label>
+<label>Expense ₹/kg <input id="e" type="number" step="any" value="1"></label>
+<label>Safety buffer ₹/kg <input id="b" type="number" step="any" value="0.30"></label>
+<label>Credit days <input id="d" type="number" value="50"></label>
+<label>OD/CC interest % <input id="r" type="number" step="any" value="11"></label>
+<label>Round up to ₹ <input id="s" type="number" step="any" value="0.5"></label>
+<label>Minimum margin % <input id="m1" type="number" step="any" value="4"></label>
+<label>Target margin % <input id="m2" type="number" step="any" value="5"></label>
+</div>
+<div class="card"><table id="t"></table></div>
+<p><small>Margin is on selling price. GST, freight and brokerage are not included.</small></p>
+<script>
+const $=i=>document.getElementById(i);
+function calc(){
+  const [p,e,b,d,r,s,m1,m2]=['p','e','b','d','r','s','m1','m2'].map(i=>parseFloat($(i).value));
+  if(![p,e,b,d,r,s,m1,m2].every(v=>v>=0)||!p||!s||m1>=100||m2>=100){$('t').innerHTML='<tr><td>Enter all values (margin below 100)</td></tr>';return}
+  const int=(p+e)*r/100*d/365, land=p+e+int, cost=land+b;
+  const up=x=>Math.ceil(x/s-1e-9)*s;
+  const min=up(cost/(1-m1/100)), quote=up(cost/(1-m2/100));
+  const f=x=>'₹'+x.toFixed(2);
+  const row=(a,v,c='')=>`<tr class="${c}"><td>${a}</td><td>${v}</td></tr>`;
+  $('t').innerHTML=row('Bank interest',f(int))+row('Landed cost',f(land))+row('Cost with buffer',f(cost))
+    +row('Exact '+m1+'% price',f(cost/(1-m1/100)))+row('Exact '+m2+'% price',f(cost/(1-m2/100)))
+    +row('Minimum price',f(min))+row('Quote price',f(quote),'q')
+    +row('Profit at quote (buffer unused)',f(quote-land)+' ('+((quote-land)/quote*100).toFixed(2)+'%)')
+    +row('Profit at quote (buffer spent)',f(quote-cost)+' ('+((quote-cost)/quote*100).toFixed(2)+'%)');
+}
+document.addEventListener('input',calc);calc();
+</script></body></html>
