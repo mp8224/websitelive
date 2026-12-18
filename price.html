@@ -5,7 +5,7 @@
 <title>Shreenathji Traders Price Calculator</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:system-ui,sans-serif;background:#eef3fb;color:#14233d;max-width:440px;margin:auto;padding:12px}
+body{font-family:system-ui,sans-serif;background:#eef3fb;color:#14233d;max-width:900px;margin:auto;padding:12px}
 h1{font-size:19px;background:linear-gradient(135deg,#0b3d91,#1565c0);color:#fff;margin:0 0 12px;padding:20px 16px;border-radius:14px;border-bottom:5px solid #f57c00}
 .card{background:#fff;border-radius:14px;padding:6px 14px;box-shadow:0 2px 10px #0001;margin-bottom:12px}
 label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
@@ -17,8 +17,12 @@ td{padding:10px 2px;border-bottom:1px solid #e8eef8}td+td{text-align:right;white
 tr:last-child td{border:0}
 .q td{background:#f57c00;color:#14233d;font-weight:bold;font-size:21px;padding:14px 8px}
 small{color:#5a6b88}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.grid .card{margin:0}
 </style></head><body>
 <h1>Shreenathji Traders: price per kg</h1>
+<div class="grid">
 <div class="card">
 <label>Purchase price ₹/kg <input id="p" type="number" step="any" value="60"></label>
 <label>Total freight ₹ <input id="fr" type="number" step="any" value="0"></label>
@@ -32,6 +36,7 @@ small{color:#5a6b88}
 <label>Target margin % <input id="m2" type="number" step="any" value="5"></label>
 </div>
 <div class="card"><table id="t"></table></div>
+</div>
 <p><small>Margin is on selling price. GST and brokerage are not included.</small></p>
 <script>
 const $=i=>document.getElementById(i);
